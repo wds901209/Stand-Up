@@ -1,0 +1,72 @@
+<Window x:Class="StandUp.App.Views.LockScreenWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stand Up"
+        WindowStyle="None"
+        WindowState="Maximized"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Background="#E8000000"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Opacity="0.96">
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="640">
+
+            <!-- Title -->
+            <TextBlock Style="{StaticResource LockTitleStyle}"
+                       Text="Stand Up! 請完成深蹲"/>
+
+            <!-- Camera view -->
+            <Border Visibility="{Binding CameraAvailable, Converter={StaticResource BoolToVisConverter}}"
+                    BorderBrush="#555" BorderThickness="2"
+                    Margin="0,10,0,10">
+                <Image x:Name="CameraImage" Width="640" Height="480" Stretch="Uniform"/>
+            </Border>
+
+            <!-- No camera fallback -->
+            <StackPanel Visibility="{Binding ShowPinFallback, Converter={StaticResource BoolToVisConverter}}"
+                        Margin="0,20">
+                <TextBlock Style="{StaticResource LockStatusStyle}" Text="攝影機不可用"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                    <PasswordBox x:Name="PinInput" Width="160" FontSize="20"
+                                MaxLength="8"
+                                KeyDown="PinInput_KeyDown"/>
+                    <Button Content="確認" Margin="10,0,0,0"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="PinConfirm_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Progress dots -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,8">
+                <ItemsControl x:Name="ProgressDots" ItemsSource="{Binding DotStates}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Ellipse Width="22" Height="22" Margin="5,0"
+                                     Fill="{Binding Color}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Progress text -->
+            <TextBlock Style="{StaticResource LockStatusStyle}"
+                       Text="{Binding ProgressText}"/>
+
+            <!-- Detection status -->
+            <TextBlock Style="{StaticResource LockStatusStyle}"
+                       Text="{Binding StatusMessage}"/>
+
+            <!-- Note -->
+            <TextBlock Style="{StaticResource LockNoteStyle}"
+                       Text="※ 完成所有深蹲後視窗將自動解除"/>
+        </StackPanel>
+    </Grid>
+</Window>

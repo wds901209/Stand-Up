@@ -1,0 +1,15 @@
+# Visual Studio 垃圾檔案
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+*.temp
+
+# Claude 快取
+.claude/
+
+# OS 檔案
+Thumbs.db
+Desktop.ini

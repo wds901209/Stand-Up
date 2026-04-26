@@ -1,0 +1,107 @@
+<Window x:Class="StandUp.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stand Up — 設定"
+        Width="420" Height="520"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAFAFA">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Stand Up 設定" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+
+            <!-- Work duration -->
+            <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource SettingsLabelStyle}"
+                           Text="工作時長（分鐘）10～120"/>
+                <TextBox Grid.Column="1" Style="{StaticResource SettingsInputStyle}"
+                         Text="{Binding WorkDuration, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Squat count -->
+            <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource SettingsLabelStyle}"
+                           Text="每次深蹲次數"/>
+                <TextBox Grid.Column="1" Style="{StaticResource SettingsInputStyle}"
+                         Text="{Binding SquatCount, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Rest duration -->
+            <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource SettingsLabelStyle}"
+                           Text="休息時長（分鐘）"/>
+                <TextBox Grid.Column="1" Style="{StaticResource SettingsInputStyle}"
+                         Text="{Binding RestDuration, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Camera index -->
+            <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource SettingsLabelStyle}"
+                           Text="攝影機索引"/>
+                <TextBox Grid.Column="1" Style="{StaticResource SettingsInputStyle}"
+                         Text="{Binding CameraIndex, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Max pause per day -->
+            <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Style="{StaticResource SettingsLabelStyle}"
+                           Text="每日最大暫停次數"/>
+                <TextBox Grid.Column="1" Style="{StaticResource SettingsInputStyle}"
+                         Text="{Binding MaxPausePerDay, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Auto start -->
+            <CheckBox Margin="0,10" Content="開機自動啟動"
+                      FontSize="14"
+                      IsChecked="{Binding AutoStart}"/>
+
+            <!-- PIN setup -->
+            <Separator Margin="0,12"/>
+            <TextBlock Text="設定 PIN 碼（4～8 位數字，留空則不更改）"
+                       FontSize="13" Foreground="#666" Margin="0,0,0,6"/>
+            <PasswordBox x:Name="PinBox" MaxLength="8" FontSize="14" Padding="4"
+                         PasswordChanged="PinBox_PasswordChanged"/>
+        </StackPanel>
+
+        <!-- Status message -->
+        <TextBlock Grid.Row="1" Text="{Binding StatusMessage}"
+                   FontSize="13" Foreground="#E53935"
+                   Margin="0,8,0,4" TextWrapping="Wrap"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="取消" Width="80" Margin="0,0,8,0"
+                    FontSize="14" Padding="8,6"
+                    Click="Cancel_Click"/>
+            <Button Content="儲存" Style="{StaticResource PrimaryButtonStyle}"
+                    Width="80" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
