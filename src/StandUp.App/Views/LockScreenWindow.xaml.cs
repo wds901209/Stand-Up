@@ -123,7 +123,7 @@ public partial class LockScreenWindow : Window
         if (!_vm.TryPinUnlock(pin))
         {
             PinInput.Clear();
-            _vm.StatusMessage = "PIN 碼錯誤";
+            _vm.PhaseSubtitle = "PIN 碼錯誤，請再試一次";
         }
     }
 }
